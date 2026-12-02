@@ -46,9 +46,9 @@ html.js .rv:not(.in){animation:rvFail .01s 9s forwards}
 /* cursor + progress */
 .cdot,.cring{position:fixed;left:0;top:0;z-index:300;pointer-events:none;border-radius:50%;display:none}
 @media (hover:hover) and (pointer:fine){html.js .cdot,html.js .cring{display:block}}
-.cdot{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--sand)}
-.cring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1.5px solid var(--sand);transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
-.cring.big{width:68px;height:68px;margin:-34px 0 0 -34px;background:rgba(216,192,138,.16)}
+.cdot{width:4px;height:4px;margin:-2px 0 0 -2px;background:var(--sand)}
+.cring{width:16px;height:16px;margin:-8px 0 0 -8px;border:1.5px solid var(--sand);transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+.cring.big{width:26px;height:26px;margin:-13px 0 0 -13px;background:rgba(216,192,138,.12)}
 
 /* header */
 .top{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;color:var(--on-brand);background:rgba(11,31,61,.96);border-bottom:1px solid rgba(216,192,138,.18)}
@@ -384,7 +384,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
 @keyframes fillwave{to{-webkit-mask-position:90px 0,0 21px;mask-position:90px 0,0 21px}}
 :is(.card:hover,.card:focus-visible,.card.on):not(.mine){--card-fg:var(--tx);--card-mute:var(--tx);--chip-fg:var(--tx);--chip-line:var(--tx)}
 .card h4,.card small,.chip{transition:color .35s,border-color .35s}
-.staffmode nav a:not(#navOrders),.staffmode .pill{display:none}
+.staffmode nav a:not(#navOrders){display:none}
 .staffmode,.staffmode body{background:var(--brand-deep)}
 .perr{color:#c0392b;margin:-.4rem 0 .6rem}
 .so .ph{display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.35rem}
@@ -403,6 +403,37 @@ footer .fbar .mb a:hover b{text-decoration:underline}
 .pill.open .st path{animation:cupRise 2.2s ease-in-out infinite}
 .pill.open .st path:nth-child(2){animation-delay:.55s}
 @keyframes cupRise{0%{opacity:0;transform:translateY(4px)}40%{opacity:.9}100%{opacity:0;transform:translateY(-6px)}}
+.pill.can{cursor:pointer;background:rgba(255,255,255,.09);padding:.15rem .8rem .15rem .4rem;border-radius:999px;user-select:none;transition:background .2s,transform .2s}
+.pill.can:hover{background:rgba(255,255,255,.17)}
+.pill.can:active{transform:scale(.96)}
+.pill.can::after{content:"⇄";opacity:.6;font-size:.8rem;margin-inline-start:.2rem}
+.staff .btn.ghost{margin-inline-end:.5rem}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.8rem;margin:.4rem 0 1.2rem}
+.sk{padding:1rem 1.1rem;border-radius:16px;border:1px solid rgba(243,236,220,.2);background:rgba(255,255,255,.05)}
+.sk.big{grid-column:span 2;background:rgba(216,192,138,.14);border-color:rgba(216,192,138,.5)}
+.sk small{display:block;color:var(--on-brand-muted)}
+.sk b{font:400 2rem/1.2 var(--display);color:var(--sand)}
+.sh{margin:1.6rem 0 .6rem;font:600 1rem var(--body);color:var(--sand);letter-spacing:.05em}
+.stp2{display:flex;flex-wrap:wrap;gap:.5rem}
+.stp2 span{padding:.3rem .8rem;border-radius:999px;border:1px solid rgba(243,236,220,.25);font-size:.9rem}
+.stp2 b{color:var(--sand)}
+.sl2{display:grid;gap:.4rem}
+.sr{display:grid;grid-template-columns:auto 1fr auto auto;gap:.8rem;align-items:center;padding:.6rem .9rem;border-radius:12px;background:rgba(255,255,255,.05);font-size:.92rem}
+.sr .tm{color:var(--sand);font-variant-numeric:tabular-nums}
+.sr .pr2{font-weight:700}
+.sr em{font-style:normal;font-size:.78rem;padding:.1rem .6rem;border-radius:999px;border:1px solid rgba(243,236,220,.3)}
+.sr.cancel{opacity:.5;text-decoration:line-through}
+.sr.done em{color:#7fe0ab;border-color:#7fe0ab}
+.sp{margin:0 0 .8rem;color:var(--on-brand-muted)}
+.sp b{color:var(--sand)}
+.sd{display:grid;gap:.5rem}
+.sd details{border:1px solid rgba(243,236,220,.2);border-radius:14px;background:rgba(255,255,255,.04)}
+.sd summary{display:grid;grid-template-columns:1fr auto auto;gap:1rem;align-items:center;padding:.8rem 1rem;cursor:pointer;list-style:none}
+.sd summary::-webkit-details-marker{display:none}
+.sd summary b{color:var(--sand);font-size:1.1rem}
+.sd details>.sl2{padding:0 .8rem .8rem}
+.sbt{margin-top:1rem}
+@media (max-width:560px){.sr{grid-template-columns:auto 1fr auto}.sr em{grid-column:1/-1;justify-self:start}}
 /* ordering */
 .staffmode main,.staffmode .cartbar,.staffmode .giant{display:none}
 .staffmode .staff{min-height:70vh;padding-top:90px}
@@ -645,7 +676,9 @@ html.ld-lock,html.ld-lock body{overflow:hidden}
     <form id="sLogin" class="slogin" hidden><input id="sEm" type="email" autocomplete="username" placeholder="Email" aria-label="Email" required><input id="sPw" type="password" autocomplete="current-password" placeholder="Password" aria-label="Password" required><button class="btn" type="submit" data-i="sf_login"></button><p id="sErr" class="omsg"></p></form>
     <button class="btn ghost" id="snd" type="button" data-i="st_snd"></button>
     <button class="btn ghost" id="sOut" type="button" hidden data-i="sf_out"></button>
+    <button class="btn ghost" id="sSalesBtn" type="button" hidden></button>
     <div id="sOrders"></div>
+    <div id="sSales" hidden></div>
   </div>
 </section>
 <footer>
@@ -677,7 +710,7 @@ html.ld-lock,html.ld-lock body{overflow:hidden}
 <script>
 document.documentElement.classList.add("js");
 var T={
-ar:{dev:"تطوير",o_phone:"رقم جوالك (بنتصل فيك إذا صار شي بالطلب)",o_phone_err:"اكتب رقم جوال صحيح مثل 0599123456",o_call:"اتصال",o_wa:"واتساب",z_edit:"عدّل",z_mine:"على مزاجك",z_mine_s:"ركّب مشروبك بنفسك",z_start:"ابدأ",o_title:"طلبك",o_empty:"السلة فاضية. اضغط على سعر أي مشروب لإضافته.",o_name:"اسمك",o_pick:"استلام بعد (دقيقة)",o_place:"أرسل الطلب",o_total:"المجموع",o_mine:"طلباتك",o_new:"بانتظار التحضير",o_prep:"عم نحضّره",o_ready:"جاهز للاستلام",o_done:"تم التسليم",o_cancel:"ملغي",o_in:"باقي",o_local:"الطلب انحفظ على هذا الجهاز فقط (الاتصال المباشر بالكافيه مش متاح لك هلأ).",o_sent:"انرسل طلبك. استلامه بعد",o_cartbar:"سلة الطلب",o_items:"عناصر",o_noname:"زبون",o_tracking:"طلباتك",sf_title:"شاشة الكافيه · الطلبات",sf_login:"دخول",sf_out:"تسجيل خروج",sf_err:"الإيميل أو كلمة السر غلط.",sf_email:"الإيميل",st_empty:"ما في طلبات حالياً.",st_snd:"تفعيل صوت التنبيه",st_sndon:"الصوت شغّال",st_ready:"جاهز",st_deliv:"تسليم",st_cancel:"إلغاء",st_prepare:"حضّر",o_alert_me:"طلبك قيد التحضير:",nav_orders:"الطلبات",add_hint:" اضغط على السعر لتضيفه لطلبك.",o_rm:"حذف",ld1:"نطحن البن",ld2:"نحضّر قهوتك",ld3:"نصب كاسك",nav_menu:"المنيو",nav_studio:"كاسة 3D",nav_inside:"داخل يوتوبيا",nav_visit:"زورونا",eyebrow:"الجامعة العربية الأمريكية · جنين",
+ar:{sf_sales:"المبيعات",sf_orders:"الطلبات",o_closed:"الكافيه مسكّر حالياً وما بنقدر نستقبل طلبات. جرّب بعد شوي 🙏",sh_hint:"اضغط لتبديل مفتوح/مغلق",dev:"تطوير",o_phone:"رقم جوالك (بنتصل فيك إذا صار شي بالطلب)",o_phone_err:"اكتب رقم جوال صحيح مثل 0599123456",o_call:"اتصال",o_wa:"واتساب",z_edit:"عدّل",z_mine:"على مزاجك",z_mine_s:"ركّب مشروبك بنفسك",z_start:"ابدأ",o_title:"طلبك",o_empty:"السلة فاضية. اضغط على سعر أي مشروب لإضافته.",o_name:"اسمك",o_pick:"استلام بعد (دقيقة)",o_place:"أرسل الطلب",o_total:"المجموع",o_mine:"طلباتك",o_new:"بانتظار التحضير",o_prep:"عم نحضّره",o_ready:"جاهز للاستلام",o_done:"تم التسليم",o_cancel:"ملغي",o_in:"باقي",o_local:"الطلب انحفظ على هذا الجهاز فقط (الاتصال المباشر بالكافيه مش متاح لك هلأ).",o_sent:"انرسل طلبك. استلامه بعد",o_cartbar:"سلة الطلب",o_items:"عناصر",o_noname:"زبون",o_tracking:"طلباتك",sf_title:"شاشة الكافيه · الطلبات",sf_login:"دخول",sf_out:"تسجيل خروج",sf_err:"الإيميل أو كلمة السر غلط.",sf_email:"الإيميل",st_empty:"ما في طلبات حالياً.",st_snd:"تفعيل صوت التنبيه",st_sndon:"الصوت شغّال",st_ready:"جاهز",st_deliv:"تسليم",st_cancel:"إلغاء",st_prepare:"حضّر",o_alert_me:"طلبك قيد التحضير:",nav_orders:"الطلبات",add_hint:" اضغط على السعر لتضيفه لطلبك.",o_rm:"حذف",ld1:"نطحن البن",ld2:"نحضّر قهوتك",ld3:"نصب كاسك",nav_menu:"المنيو",nav_studio:"كاسة 3D",nav_inside:"داخل يوتوبيا",nav_visit:"زورونا",eyebrow:"الجامعة العربية الأمريكية · جنين",
 tagline:"المكان المثالي للقهوة",
 lead:"كافيه رقم 1 في الجامعة. قهوة، مشروبات باردة وساخنة، ميلك شيك وسموذي.",
 cta_menu:"شوف المنيو",cta_studio:"جرّب الكاسة 3D",cta_visit:"كيف توصلنا",
@@ -702,7 +735,7 @@ h:["8 ص – 12 ليلاً","8 ص – 12 ليلاً","8 ص – 12 ليلاً","8
 open:"مفتوح الآن",closed:"مغلق الآن",neon_o:"مفتوح",neon_c:"مغلق",btn:"EN",
 cats:{coffee:"قهوة",hot:"مشروبات ساخنة",refreshers:"منعشات",milkshakes:"ميلك شيك",smoothies:"سموذي",cold:"مشروبات باردة"},
 notes:{coffee:"النكهات: فانيلا، بندق، كراميل، كراميل مملح · إضافة بوبا +2"}},
-en:{dev:"Developed by",o_phone:"Your mobile number (we call you if anything comes up)",o_phone_err:"Enter a valid mobile number, e.g. 0599123456",o_call:"Call",o_wa:"WhatsApp",z_edit:"Edit",z_mine:"Your way",z_mine_s:"Build your own drink",z_start:"Start",o_title:"Your order",o_empty:"Your cart is empty. Tap a price on any drink to add it.",o_name:"Your name",o_pick:"Pick up in (minutes)",o_place:"Place order",o_total:"Total",o_mine:"Your orders",o_new:"Waiting",o_prep:"Being prepared",o_ready:"Ready for pickup",o_done:"Picked up",o_cancel:"Cancelled",o_in:"in",o_local:"Order saved on this device only (a live link to the café isn't available to you right now).",o_sent:"Order sent. Pickup in",o_cartbar:"Order cart",o_items:"items",o_noname:"Guest",o_tracking:"Your orders",sf_title:"Café screen · Orders",sf_login:"Sign in",sf_out:"Sign out",sf_err:"Wrong email or password.",sf_email:"Email",st_empty:"No orders right now.",st_snd:"Enable alert sound",st_sndon:"Sound on",st_ready:"Ready",st_deliv:"Handed over",st_cancel:"Cancel",st_prepare:"Prepare",o_alert_me:"Your order is being prepared:",nav_orders:"Orders",add_hint:" Tap a price to add it to your order.",o_rm:"Remove",ld1:"Grinding the beans",ld2:"Brewing your coffee",ld3:"Pouring your cup",nav_menu:"Menu",nav_studio:"3D Cup",nav_inside:"Inside Utopia",nav_visit:"Visit",eyebrow:"Arab American University · Jenin",
+en:{sf_sales:"Sales",sf_orders:"Orders",o_closed:"We are closed right now and can't take orders. Please try again later.",sh_hint:"Click to toggle open/closed",dev:"Developed by",o_phone:"Your mobile number (we call you if anything comes up)",o_phone_err:"Enter a valid mobile number, e.g. 0599123456",o_call:"Call",o_wa:"WhatsApp",z_edit:"Edit",z_mine:"Your way",z_mine_s:"Build your own drink",z_start:"Start",o_title:"Your order",o_empty:"Your cart is empty. Tap a price on any drink to add it.",o_name:"Your name",o_pick:"Pick up in (minutes)",o_place:"Place order",o_total:"Total",o_mine:"Your orders",o_new:"Waiting",o_prep:"Being prepared",o_ready:"Ready for pickup",o_done:"Picked up",o_cancel:"Cancelled",o_in:"in",o_local:"Order saved on this device only (a live link to the café isn't available to you right now).",o_sent:"Order sent. Pickup in",o_cartbar:"Order cart",o_items:"items",o_noname:"Guest",o_tracking:"Your orders",sf_title:"Café screen · Orders",sf_login:"Sign in",sf_out:"Sign out",sf_err:"Wrong email or password.",sf_email:"Email",st_empty:"No orders right now.",st_snd:"Enable alert sound",st_sndon:"Sound on",st_ready:"Ready",st_deliv:"Handed over",st_cancel:"Cancel",st_prepare:"Prepare",o_alert_me:"Your order is being prepared:",nav_orders:"Orders",add_hint:" Tap a price to add it to your order.",o_rm:"Remove",ld1:"Grinding the beans",ld2:"Brewing your coffee",ld3:"Pouring your cup",nav_menu:"Menu",nav_studio:"3D Cup",nav_inside:"Inside Utopia",nav_visit:"Visit",eyebrow:"Arab American University · Jenin",
 tagline:"The perfect place for coffee",
 lead:"AAUP's No.1 café. Coffee, hot and cold drinks, milkshakes and smoothies.",
 cta_menu:"View the menu",cta_studio:"Try the 3D cup",cta_visit:"Find us",
@@ -758,6 +791,10 @@ function jenin(){
   return {day:d,t:(+o.hour%24)+(+o.minute)/60};
 }
 function isOpen(n){var r=HOURS[n.day];return !!r&&n.t>=r[0]&&n.t<r[1]}
+var SHOP={mode:"",day:""};
+try{SHOP=JSON.parse(localStorage.getItem("utopia-shop")||"null")||SHOP}catch(e){}
+function shopOverride(){return SHOP&&SHOP.mode&&SHOP.day===dayOf(Date.now())?SHOP.mode:""}
+function effOpen(n){var ov=shopOverride();return ov?ov==="open":isOpen(n)}
 
 var LOOKS=[[/matcha/i,"#86a85f","#c9dfa6"],[/affogato/i,"#3a2315","#f3e6c8"],[/chai/i,"#b5763e","#e7c79a"],[/choco|mocha|nutella/i,"#5a3320","#d8b896"],[/kinder/i,"#d8b48c","#f3e3cb"],[/lotus/i,"#c47a3d","#f1cf9c"],[/pistachio/i,"#a8c27a","#e3efc8"],[/vanilla/i,"#efdcae","#fff6e0"],[/hazelnut/i,"#a87345","#e8c9a0"],[/caramel/i,"#c98d3f","#f1d19b"],[/peach/i,"#f2a65a","#fbd7a8"],[/^tea$/i,"#c98a3a","#edc98f"],[/oreo/i,"#cfc7bb","#fffaf0"],[/cornetto/i,"#e9cfa0","#fff2d8"],[/skittles/i,"#e56fb2","#ffd0e8"],[/cerelac/i,"#f1dcae","#fff3d6"],[/strawberry/i,"#ef7a95","#ffc4d0"],[/blueberry/i,"#6d6fc2","#c3c4f0"],[/berries/i,"#8a4a7e","#d6a8cf"],[/passion/i,"#f4b73a","#ffe08a"],[/mango/i,"#f7a823","#ffd987"],[/pineapple/i,"#f6d05a","#fff0a8"],[/kiwi/i,"#8fc95a","#d4efa8"],[/watermelon/i,"#ee5d6f","#ffb3bd"],[/lemonade/i,"#f3e36b","#fff8b8"],[/mojito/i,"#7ccf8a","#d4f5d9"],[/juice/i,"#f59a3a","#ffd199"],[/mineral/i,"#cfe8f5","#ffffff"],[/7up/i,"#d9ef9a","#f5ffd0"],[/soda/i,"#e9eef2","#ffffff"],[/your mix/i,"#d88ab8","#ffd0e8"],[/spanish|latte|cappuccino|macchiato|cortado|frappe/i,"#b78a62","#f0e0c8"],[/espresso|americano|nescafe/i,"#3a2315","#b9834f"]];
 function inkFor(h){var r=parseInt(h.substr(1,2),16),g=parseInt(h.substr(3,2),16),bl=parseInt(h.substr(5,2),16),l=(0.2126*r+0.7152*g+0.0722*bl)/255;l=l*.75+.97*.25;return l<.62?"#fff":"#10294d"}
@@ -878,8 +915,8 @@ function renderHours(){
   var L=T[lang],n=jenin(),h="";
   for(var i=0;i<7;i++)h+='<tr'+(i===n.day?' class="today"':'')+'><td>'+L.days[i]+'</td><td>'+L.h[i]+'</td></tr>';
   $("hours").innerHTML=h;
-  var o=isOpen(n);
-  $("openPill").className="pill"+(o?" open":"");
+  var o=effOpen(n);
+  $("openPill").className="pill"+(o?" open":"")+(PILLCAN?" can":"");
   $("openText").textContent=o?L.open:L.closed;
   $("neon").className="neon"+(o?"":" off");
   $("neon").textContent=o?L.neon_o:L.neon_c;
@@ -1120,14 +1157,13 @@ try{MINE=JSON.parse(localStorage.getItem("utopia-my")||"[]")}catch(e){}
 function localAll(){try{return JSON.parse(localStorage.getItem("utopia-orders")||"[]")}catch(e){return[]}}
 function saveLocal(a){try{localStorage.setItem("utopia-orders",JSON.stringify(a.slice(-80)))}catch(e){}}
 function dayOf(ts){return new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Hebron"}).format(new Date(ts))}
-var CLEANED={};
+var PILLCAN=false;
 function refresh(){
   var today=dayOf(Date.now()),m={};
   ST.dbDocs.forEach(function(o){m[o.id]=o});localAll().forEach(function(o){m[o.id]=o});
   /* new day = fresh start: only today's orders are shown */
   var old=localAll().filter(function(o){return dayOf(o.createdAt)!==today});
   if(old.length)saveLocal(localAll().filter(function(o){return dayOf(o.createdAt)===today}));
-  if(ST.canStaff&&ST.col&&!ST.failed)ST.dbDocs.forEach(function(o){if(dayOf(o.createdAt)!==today&&!CLEANED[o.id]){CLEANED[o.id]=1;ST.col.doc(o.id).delete().catch(function(){})}});
   ORDERS=Object.keys(m).map(function(k){return m[k]}).filter(function(o){return dayOf(o.createdAt)===today}).sort(function(a,b){return a.pickupAt-b.pickupAt});
   renderOrders();
 }
@@ -1181,15 +1217,21 @@ function phoneHTML(o,L){
   var intl="970"+p.slice(1);
   return ' <span class="ph"><bdi dir="ltr">'+esc(p)+'</bdi> <a class="btn ghost" href="tel:'+p+'">'+L.o_call+'</a> <a class="btn ghost" href="https://wa.me/'+intl+'" target="_blank" rel="noopener">'+L.o_wa+'</a></span>';
 }
+var SV=false;
 function renderStaff(){
   if(MODE==="shop")return;
   var show=MODE==="staff"||ST.canStaff||(!window.claude&&!FB.on&&location.hash==="#orders")||(FB.on&&/^#(staff|orders)$/.test(location.hash)),L=T[lang];
   $("staff").hidden=!show;$("navOrders").hidden=!show;
   $("app").classList.toggle("staffmode",MODE==="staff"||(show&&/^#(staff|orders)$/.test(location.hash)));
-  if(!show)return;
+  if(!show){if(PILLCAN){PILLCAN=false;renderHours()}return}
   var needLogin=FB.on&&!ST.canStaff;
-  $("sLogin").hidden=!needLogin;$("sOut").hidden=!(FB.on&&ST.canStaff);$("snd").hidden=needLogin;$("sOrders").hidden=needLogin;
+  var pc=!needLogin;if(pc!==PILLCAN){PILLCAN=pc;renderHours()}
+  $("openPill").title=PILLCAN?L.sh_hint:"";
+  $("sLogin").hidden=!needLogin;$("sOut").hidden=!(FB.on&&ST.canStaff);$("snd").hidden=needLogin;
+  $("sSalesBtn").hidden=needLogin;$("sSalesBtn").textContent=SV?L.sf_orders:L.sf_sales;
+  $("sOrders").hidden=needLogin||SV;$("sSales").hidden=needLogin||!SV;
   if(needLogin)return;
+  if(SV){renderSales();return}
   var list=ORDERS.filter(function(o){return o.status==="new"||o.status==="ready"});
   $("sOrders").innerHTML=list.length?list.map(function(o){
     var rem=o.pickupAt-Date.now(),soon=o.status==="new"&&rem<=240000;
@@ -1234,6 +1276,7 @@ function normPhone(s){
 function placeOrder(){
   if(!CART.length)return;
   var L=T[lang],tot=0;CART.forEach(function(x){tot+=x.q*x.p});
+  if(shopOverride()==="closed"){$("oMsg").textContent=L.o_closed;return}
   var ph=normPhone($("cPhone").value),pe=$("pErr");
   if(!ph){pe.textContent=L.o_phone_err;pe.hidden=false;$("cPhone").focus();return}
   pe.hidden=true;
@@ -1390,6 +1433,95 @@ $("board").addEventListener("click",function(e){
   addCart(b.getAttribute("data-c"),b.getAttribute("data-n"),b.getAttribute("data-s"),b.getAttribute("data-p"));
   b.classList.add("pop");setTimeout(function(){b.classList.remove("pop")},400);
 });
+
+/* ===== open/closed toggle (staff only) ===== */
+function setShop(){
+  var n=jenin(),want=!effOpen(n),auto=isOpen(n),rec=want===auto?null:{mode:want?"open":"closed",day:dayOf(Date.now()),at:Date.now()};
+  SHOP=rec||{mode:"",day:""};
+  try{localStorage.setItem("utopia-shop",JSON.stringify(SHOP))}catch(e){}
+  renderHours();
+  if(FB.on){var ref=FB.db.collection("settings").doc("shop");(rec?ref.set(rec):ref.delete()).catch(function(){toast(lang==="ar"?"ما انحفظ التغيير، تأكد من القواعد وتسجيل الدخول":"Could not save, check rules and sign-in")})}
+}
+$("openPill").addEventListener("click",function(){if(PILLCAN)setShop()});
+$("openPill").addEventListener("keydown",function(e){if(PILLCAN&&(e.key==="Enter"||e.key===" ")){e.preventDefault();setShop()}});
+
+/* ===== sales (staff only) ===== */
+var HIST={docs:{},from:"",loading:false,err:false},SALES_SIG="";
+var SL={ar:{today:"مبيعات اليوم",orders:"طلب",avg:"متوسط الطلب",cancelled:"ملغي",top:"الأكثر طلباً اليوم",list:"طلبات اليوم",hist:"السجل",none:"ما في طلبات لسا",more:"تحميل أقدم (30 يوم)",csv:"تنزيل CSV",loading:"عم نحمّل...",note:"السجل بيشتغل مع Firebase فقط",st:{new:"قيد التحضير",ready:"جاهز",done:"تم التسليم",cancel:"ملغي"},period:"المجموع للفترة المحمّلة",total:"المجموع",no_hist:"ما في سجل سابق بعد",err:"ما قدرنا نحمّل السجل (تأكد من القواعد)"},
+ en:{today:"Today's sales",orders:"orders",avg:"Avg. order",cancelled:"cancelled",top:"Top items today",list:"Today's orders",hist:"History",none:"No orders yet",more:"Load older (30 days)",csv:"Download CSV",loading:"Loading...",note:"History needs Firebase",st:{new:"Preparing",ready:"Ready",done:"Delivered",cancel:"Cancelled"},period:"Total for loaded period",total:"Total",no_hist:"No earlier history yet",err:"Could not load history (check rules)"}};
+function dayDate(d){return new Date(d+"T12:00:00")}
+function fmtDay(d){try{return dayDate(d).toLocaleDateString(lang==="ar"?"ar-u-nu-latn":"en-GB",{weekday:"long",day:"numeric",month:"short"})}catch(e){return d}}
+function fmtTime(ts){try{return new Date(ts).toLocaleTimeString("en-GB",{timeZone:"Asia/Hebron",hour:"2-digit",minute:"2-digit"})}catch(e){return""}}
+function agg(list){
+  var r={n:0,total:0,canc:0,items:{}};
+  list.forEach(function(o){
+    if(o.status==="cancel"){r.canc++;return}
+    r.n++;r.total+=+o.total||0;
+    (o.items||[]).forEach(function(i){r.items[i.n]=(r.items[i.n]||0)+(+i.q||0)});
+  });
+  return r;
+}
+function histList(){return Object.keys(HIST.docs).map(function(k){return HIST.docs[k]})}
+function loadHist(older){
+  if(!FB.on||!ST.canStaff||HIST.loading)return;
+  var today=dayOf(Date.now()),to=older&&HIST.from?HIST.from:today,from=dayOf(dayDate(to).getTime()-30*864e5);
+  HIST.loading=true;HIST.err=false;renderSales(true);
+  FB.db.collection("orders").where("day",">=",from).where("day","<",to).get().then(function(s){
+    var scrub=[];
+    s.forEach(function(d){var o=d.data();HIST.docs[o.id]=o;if(o.phone)scrub.push(d.ref)});
+    HIST.from=from;HIST.loading=false;
+    /* privacy: old orders keep sales data but lose the customer's phone number */
+    for(var i=0;i<scrub.length;i+=400){var bt=FB.db.batch();scrub.slice(i,i+400).forEach(function(r){bt.update(r,{phone:""})});bt.commit().catch(function(){})}
+    scrub.forEach(function(r){});
+    Object.keys(HIST.docs).forEach(function(k){HIST.docs[k].phone=""});
+    renderSales(true);
+  }).catch(function(){HIST.loading=false;HIST.err=true;renderSales(true)});
+}
+function renderSales(force){
+  var L=SL[lang],T0=ORDERS.slice().sort(function(a,b){return b.createdAt-a.createdAt}),hl=histList();
+  var sig=SV+"|"+lang+"|"+HIST.from+"|"+HIST.loading+"|"+HIST.err+"|"+hl.length+"|"+T0.map(function(o){return o.id+o.status+o.total}).join(",");
+  if(!force&&sig===SALES_SIG)return;SALES_SIG=sig;
+  var a=agg(T0),h='';
+  h+='<div class="sg"><div class="sk big"><small>'+L.today+'</small><b>₪'+a.total+'</b></div><div class="sk"><small>'+L.orders+'</small><b>'+a.n+'</b></div><div class="sk"><small>'+L.avg+'</small><b>₪'+(a.n?Math.round(a.total/a.n):0)+'</b></div><div class="sk"><small>'+L.cancelled+'</small><b>'+a.canc+'</b></div></div>';
+  var top=Object.keys(a.items).sort(function(x,y){return a.items[y]-a.items[x]}).slice(0,6);
+  if(top.length)h+='<h4 class="sh">'+L.top+'</h4><div class="stp2">'+top.map(function(k){return '<span>'+esc(k)+' <b>×'+a.items[k]+'</b></span>'}).join("")+'</div>';
+  h+='<h4 class="sh">'+L.list+'</h4>';
+  h+=T0.length?'<div class="sl2">'+T0.map(function(o){return '<div class="sr '+esc(o.status)+'"><span class="tm">'+fmtTime(o.createdAt)+'</span><span class="ds">'+esc(itemsTxt(o))+'</span><span class="pr2">₪'+(+o.total||0)+'</span><em>'+(L.st[o.status]||"")+'</em></div>'}).join("")+'</div>':'<p class="empty" style="color:var(--on-brand-muted)">'+L.none+'</p>';
+  h+='<h4 class="sh">'+L.hist+'</h4>';
+  if(!FB.on)h+='<p class="empty" style="color:var(--on-brand-muted)">'+L.note+'</p>';
+  else{
+    var by={};hl.forEach(function(o){(by[o.day]=by[o.day]||[]).push(o)});
+    var days=Object.keys(by).sort().reverse(),pa=agg(hl);
+    if(days.length){
+      h+='<p class="sp">'+L.period+': <b>₪'+pa.total+'</b> · '+pa.n+' '+L.orders+'</p><div class="sd">';
+      days.forEach(function(d){
+        var g=agg(by[d]);
+        h+='<details><summary><span>'+fmtDay(d)+'</span><span>'+g.n+' '+L.orders+'</span><b>₪'+g.total+'</b></summary><div class="sl2">'+by[d].sort(function(x,y){return x.createdAt-y.createdAt}).map(function(o){return '<div class="sr '+esc(o.status)+'"><span class="tm">'+fmtTime(o.createdAt)+'</span><span class="ds">'+esc(itemsTxt(o))+'</span><span class="pr2">₪'+(+o.total||0)+'</span><em>'+(L.st[o.status]||"")+'</em></div>'}).join("")+'</div></details>';
+      });
+      h+='</div>';
+    }else if(!HIST.loading)h+='<p class="empty" style="color:var(--on-brand-muted)">'+(HIST.err?L.err:L.no_hist)+'</p>';
+    if(HIST.err&&days.length)h+='<p class="omsg">'+L.err+'</p>';
+    h+='<div class="sbt"><button type="button" class="btn ghost" id="sMore"'+(HIST.loading?' disabled':'')+'>'+(HIST.loading?L.loading:L.more)+'</button>'+(hl.length||T0.length?'<button type="button" class="btn ghost" id="sCsv">'+L.csv+'</button>':'')+'</div>';
+  }
+  var open=[];document.querySelectorAll("#sSales details[open]").forEach(function(d){open.push(d.querySelector("summary span").textContent)});
+  $("sSales").innerHTML=h;
+  document.querySelectorAll("#sSales details").forEach(function(d){if(open.indexOf(d.querySelector("summary span").textContent)>-1)d.open=true});
+}
+function csvDownload(){
+  var rows=[["day","time","name","items","total","status"]],all=histList().concat(ORDERS).sort(function(a,b){return a.createdAt-b.createdAt});
+  all.forEach(function(o){rows.push([o.day||dayOf(o.createdAt),fmtTime(o.createdAt),o.name||"",itemsTxt(o),o.total,o.status])});
+  var csv="﻿"+rows.map(function(r){return r.map(function(c){return '"'+String(c==null?"":c).replace(/"/g,'""')+'"'}).join(",")}).join("\r\n");
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="utopia-sales.csv";document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},500);
+}
+$("sSalesBtn").addEventListener("click",function(){
+  SV=!SV;SALES_SIG="";renderStaff();
+  if(SV&&FB.on&&!HIST.from&&!HIST.loading)loadHist(false);
+});
+$("sSales").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.id==="sMore")loadHist(true);else if(b.id==="sCsv")csvDownload();
+});
+
 $("sOrders").addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
   var o=ORDERS.filter(function(x){return x.id===b.getAttribute("data-id")})[0];if(!o)return;
@@ -1424,7 +1556,6 @@ function fbSubStaff(){
   if(!ST.canStaff)return;
   var today=dayOf(Date.now());FB.day=today;
   FB.unS=FB.db.collection("orders").where("day","==",today).onSnapshot(function(s){FB.staffDocs=s.docs.map(function(d){return d.data()});fbMerge()},function(){});
-  FB.db.collection("orders").where("day","<",today).get().then(function(s){s.forEach(function(d){d.ref.delete()})}).catch(function(){});
 }
 function initFB(){
   if(!window.firebase)return false;
@@ -1432,6 +1563,7 @@ function initFB(){
   FB.on=true;ST.col={doc:function(id){return FB.db.collection("orders").doc(id)}};
   FB.auth.onAuthStateChanged(function(u){FB.user=u;syncStaff()});
   fbSubMine();
+  FB.db.collection("settings").doc("shop").onSnapshot(function(s){SHOP=s.exists?s.data():{mode:"",day:""};try{localStorage.setItem("utopia-shop",JSON.stringify(SHOP))}catch(e){}renderHours()},function(){});
   $("sLogin").addEventListener("submit",function(e){
     e.preventDefault();$("sErr").textContent="";
     FB.auth.signInWithEmailAndPassword($("sEm").value.trim(),$("sPw").value).catch(function(){$("sErr").textContent=T[lang].sf_err});
